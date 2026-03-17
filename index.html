@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Special Surprise 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(270deg, #ff6ec4, #7873f5, #42e695);
+    background-size: 600% 600%;
+    animation: bg 10s ease infinite;
+    color: white;
+}
+
+@keyframes bg {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+}
+
+.screen {
+    display: none;
+}
+
+.active {
+    display: block;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#startBtn { background:#ff0066; color:white; }
+#yes { background:green; color:white; }
+#no {
+    background:red;
+    color:white;
+    position:absolute;
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    font-size: 25px;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh); opacity:1; }
+    100% { transform: translateY(-10vh); opacity:0; }
+}
+
+/* Fireworks */
+.firework {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    from { transform: scale(1); opacity:1; }
+    to { transform: scale(20); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Screen 1 -->
+<div id="screen1" class="screen active">
+    <h1>💌 I want to ask you something...</h1>
+    <button id="startBtn" onclick="nextScreen(2)">Click Here 💖</button>
+</div>
+
+<!-- Screen 2 -->
+<div id="screen2" class="screen">
+    <h1>Do you want to become my Valentine? 💕</h1>
+    <button id="yes" onclick="accept()">Yes 💖</button>
+    <button id="no" onmouseover="moveNo()">No 😅</button>
+</div>
+
+<!-- Screen 3 -->
+<div id="screen3" class="screen">
+    <h1>🎉 Yayyyyy!!! 💖</h1>
+    <p>You made my day 😍</p>
+    <p>Now get ready for unlimited happiness 😎✨</p>
+    <p>💌 Note: You are the best thing that ever happened to me ❤️</p>
+</div>
+
+<!-- Music -->
+<audio autoplay loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<script>
+function nextScreen(num){
+    document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+    document.getElementById("screen"+num).classList.add("active");
+}
+
+function moveNo(){
+    var x = Math.random()*window.innerWidth;
+    var y = Math.random()*window.innerHeight;
+
+    var btn = document.getElementById("no");
+    btn.style.left = x+"px";
+    btn.style.top = y+"px";
+}
+
+function accept(){
+    nextScreen(3);
+    setInterval(createHeart, 300);
+    setInterval(createFirework, 500);
+}
+
+function createHeart(){
+    var heart = document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*window.innerWidth+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),5000);
+}
+
+function createFirework(){
+    var f=document.createElement("div");
+    f.className="firework";
+    f.style.left=Math.random()*window.innerWidth+"px";
+    f.style.top=Math.random()*window.innerHeight+"px";
+    f.style.background="hsl("+Math.random()*360+",100%,50%)";
+    document.body.appendChild(f);
+
+    setTimeout(()=>f.remove(),1000);
+}
+</script>
+
+</body>
+</html>
